@@ -304,3 +304,34 @@ receipt's existing separate-push arrangement and this run's no-push hold. The
 lift condition is a separately authorized owner/supervisory push and subsequent
 parity measurement; that actor controls it. Re-check before asserting remote
 landing or closing trunk parity. This run does not perform that push.
+
+## ODR-R001 local SHA-256 comparisons (2026-11-12)
+
+Observed clock: `Thu Nov 12 00:30:26 PST 2026` (`date`). Command:
+
+```text
+shasum -a 256 scripts/close_authorization_guard.py tests/test_propose_actions_classify_hardening.py tests/fixtures/l980_session_2026_05_21_action_batch.json .claude/skills/aget-expand-ontology/SKILL.md
+```
+
+| Local path | Local SHA-256 | Recorded comparator | Result |
+|---|---|---|---|
+| `scripts/close_authorization_guard.py` | `8bc4f5f9d1b560df11004e8fa3a6ff574832ab9db23b2b233896fe92deffc156` | `8bc4f5f9d1b5` — repair table, expected release prefix | **MATCH** against the recorded 12-character prefix only. |
+| `tests/test_propose_actions_classify_hardening.py` | `132e931f25ea344d1112eec3b17055f76ec80c1b59b3fda7badd079e132baa7e` | `132e931f25ea` — repair table, expected release prefix | **MATCH** against the recorded 12-character prefix only. |
+| `tests/fixtures/l980_session_2026_05_21_action_batch.json` | `f325660825f5728ac03d4d30ca8f1ff40976515de9ac17f48bb0618d125bf243` | `f325660825f5` — repair table, expected release prefix | **MATCH** against the recorded 12-character prefix only. |
+| `.claude/skills/aget-expand-ontology/SKILL.md` | `693129a6257a3e4095c213aae9aaf920340b51f7d60388cc7e47c0ae6e4cbe48` | `624d82a238de48ff896a92b21ef497ab02a23ed17297c778bfaa85e5cb930282` — v3.36 attempt, Limitations | **MISMATCH** against the recorded full release digest. |
+
+**Digest-list objective: MET.** All four local digests and comparisons are now
+recorded. For the three repair files, the receipt supplies prefixes rather than
+full expected digests; a prefix match does not establish full release-digest
+identity. No external source or release tag was consulted.
+
+The ontology skill's mismatch is consistent with the v3.36 attempt's explicit
+**KEEP** disposition (own copy; release bytes not taken). It is recorded as a
+content difference, without attributing when or why the local bytes were authored.
+The skill was not edited. No probe, fixture execution, wake-up script, or test was
+started, and no behaviour claim or terminal-state change follows from these hashes.
+
+Local-refs-only parity re-read after the counts commit `d022f79` and before this
+section's commit: **`0 1`**. No fetch was run. The one local-only commit is the
+authorized divergence described in the counts supplement; its lift condition,
+controlling actor, and re-check point remain the same.
