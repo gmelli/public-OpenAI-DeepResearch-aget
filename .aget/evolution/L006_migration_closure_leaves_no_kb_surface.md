@@ -360,3 +360,59 @@ max-existing + 1 (L005 → L006); `health_check.py` duplicate-ID check confirms 
 **Session**: v3.28 health check + migration review (post-adoption, same day)
 **Significance**: First L-doc to treat *retrievability* as a migration exit criterion rather
 than a documentation nicety
+
+## Addendum 5: missed ENFORCEMENT re-check carried forward (ODR-R003)
+
+Observed clock: `Thu Nov 12 00:52:44 PST 2026` (`date`). Static local review
+only; no payload, retrieval command, or test was executed.
+
+The **v3.30.0 re-check was missed**. Addendum 4's deferral at L006:301-308
+and the integration entry at L006:326-329 still name that migration as the next
+check. The file's local history has no later carry-forward before this addendum.
+`.aget/version.json` records subsequent adoption through **v3.36.0**:
+v3.30.0, v3.32.0, v3.33.1 (including the v3.33.0 payload), v3.34.0,
+v3.35.0, and v3.36.0. Thus the documented re-check remained overdue across
+those recorded migrations. No separate v3.31.0 adoption is recorded in that
+history. This is a gap in the local carry-forward record, not a reconstructed
+upstream issue history.
+
+### Current local file-listing evidence
+
+```text
+ls scripts
+rg --files --hidden --no-ignore -g '*release*gate*' -g '*release*guard*' -g '*enforc*' -g '*ENFORC*' scripts tests .claude .aget
+ls .aget/tools .claude/hooks .git/hooks
+```
+
+- **Battery: absent from the listed installation surfaces.** No
+  `release_gate_battery.sh` or other `release*gate*` file was listed.
+- **Release-gate firing guard: not found in those listings.** No
+  `release*guard*` file was listed; `.claude/hooks/` contains only `README.md`
+  and `.git/hooks/` only sample hooks. `.aget/tools/` lists no release-gate
+  guard or battery.
+- The enforcement-name matches are `scripts/check_enforcement_claims.py`,
+  `tests/test_health_check_spec_enforcement.py`, and their cache files. Their
+  presence does not establish delivery of the deferred guard and battery.
+
+The scoped file listings establish no local ENFORCEMENT guard/battery
+installation. They do not establish upstream availability or runtime behaviour;
+no broader filesystem search or execution was performed.
+
+### Deferral disposition
+
+- **Deferred:** adoption of the v3.28 ENFORCEMENT release-gate firing guard and
+  battery, plus confirmation that the original seat-coupling blocker is resolved.
+- **Tracker reference:** the issue tracked at L006:326.
+- **Upstream issue status:** **not measured: network held**. The historical
+  OPEN observation in Addendum 4 is not a current status measurement.
+- **Reason:** the last recorded blocker is the battery's dependency on a
+  framework-release-only companion; local listings do not prove it fixed.
+- **Unblock condition:** the framework Aget supplies a receiver-usable payload
+  and confirms resolution of the blocker; any later adoption and execution must
+  occur under that session's authorization.
+- **Controller:** the framework Aget controls the upstream correction and
+  delivery. The owner Aget's later session reviews the carry-forward and local
+  adoption decision.
+- **Re-check at:** the **v3.37.1 migration**. Review the issue tracked at
+  L006:326 and the delivered guard/battery then; retain an explicit deferral if
+  the correction or authorized measurement is still unavailable.
