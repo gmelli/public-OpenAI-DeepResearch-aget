@@ -250,3 +250,57 @@ Step-4 carriers:
 - Local commit only; not pushed.
 
 Terminal: BEHAVIOUR_VERIFIED
+
+---
+
+## ODR-R001 migration-close counts (2026-11-12)
+
+Observed clock: `Thu Nov 12 00:29:14 PST 2026` (`date`). This supplement
+records local evidence and held work; it does not revise either attempt's terminal.
+
+### Reachability counts
+
+| Topic | Authorized command | Artifact count | Disposition |
+|---|---|---|---|
+| `v3.35.0` | `python3 scripts/study_topic.py --topic v3.35.0` | Not measured | ACCOUNTED-NOT-MET: command skipped under the read holds described below. |
+| `v3.36.0` | `python3 scripts/study_topic.py --topic v3.36.0` | Not measured | ACCOUNTED-NOT-MET: command skipped under the read holds described below. |
+
+Source inspection establishes the conflict before execution:
+
+- `scripts/study_topic.py:1669` and `:1670` resolve canonical sources before
+  argument processing; `_resolve_canonical_spec_roots` (`:1023`) can resolve
+  outside this copy and discover sibling checkouts.
+- `scripts/study_topic.py:1749` unconditionally invokes `find_inbox`; that
+  function (`:1354`) recursively searches `inbox/` and reads recent Markdown
+  items. The available arguments (`:1684`–`:1707`) provide no option to exclude
+  that surface or require all reads to stay in this copy.
+
+Neither study command was started: this run forbids repository-wide inbox reads
+and reads of sources outside the named scope in this copy. No altered search,
+substitute counter, or inferred count is presented as the requested result.
+**Not measured is not zero.** The conditional L008 lesson and
+`.aget/evolution/index.json` update were therefore not triggered; neither file
+was created or edited for this job. A subsequent count of at least one remains
+unverified for both topics.
+
+Deferred: the two reachability measurements and, only if either measurement is
+zero, the L008 lesson/index repair and repeat measurement. Cause: the search's
+mandatory read surfaces conflict with this run's holds. Control: a later owner
+session operating under its own authorized read scope; this run does not lift a
+hold or authorize a script change. Re-check when that scope permits the commands,
+before treating migration reachability as closed.
+
+### Local-refs-only trunk count and authorized divergence
+
+Command: `git rev-list --left-right --count origin/main...main`.
+Observed before this run's first commit: **`0 0`** (left: `origin/main`-only;
+right: `main`-only). Base HEAD:
+`e065cf93420b7efe466f0da3748443600336a712`.
+
+No fetch was run. This compares existing local refs only; it establishes neither
+remote freshness nor remote landing. The run's subsequent commits are local-only
+by authorization. Any resulting ahead count is authorized divergence under the
+receipt's existing separate-push arrangement and this run's no-push hold. The
+lift condition is a separately authorized owner/supervisory push and subsequent
+parity measurement; that actor controls it. Re-check before asserting remote
+landing or closing trunk parity. This run does not perform that push.
