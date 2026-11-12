@@ -335,3 +335,76 @@ Local-refs-only parity re-read after the counts commit `d022f79` and before this
 section's commit: **`0 1`**. No fetch was run. The one local-only commit is the
 authorized divergence described in the counts supplement; its lift condition,
 controlling actor, and re-check point remain the same.
+
+## v3.36 close addendum
+
+Run: **ODR-R002**. Observed clock: `2026-11-12T00:41:05-0800 PST`
+(`date`), followed by the local digest and local-ref commands below. This
+addendum supplies the missing local SHA-256 evidence for all 18 paths in the
+v3.36 Step-3 table. It preserves the attempt's **BEHAVIOUR_VERIFIED** terminal.
+
+### Local SHA-256 inventory
+
+Command: `shasum -a 256` over exactly the 18 listed paths. These are the current
+local bytes; no release checkout, tag, external source, or network was consulted.
+
+| Path | Local SHA-256 |
+|---|---|
+| `.aget/specs/skills/SKILL-045_aget-ask.yaml` | `6135a652016dd9667f6f8579de10fb4f024592d5585d6fa4b09b3e53fc49bea3` |
+| `LICENSE` | `908f7a56742c1f31c758142487d313aeb284143eb59b4bfe37f7ef150704d3bf` |
+| `knowledge/patterns/README.md` | `766063d922dd885d2c2147f5c35ec6616206cf3fca10f9257e00a67cc807e81d` |
+| `ontology/ONTOLOGY_analyst.yaml` | `f3806714bfca6ee45d9635e9b45b3c88675aff30abfe45c3c630102af7d4810e` |
+| `planning/skill-proposals/INDEX.md` | `71dc60156b8cc6b8a8130559b54d7d9fd34ef8b799377e5593c16cdea4a279fc` |
+| `scripts/check_initiatives.py` | `e0479252540218bc5d06954aece8ae635203a9b7412c59a14e71d544e0ddb450` |
+| `scripts/close_gate_check.py` | `0535097672016ed17a0def17cbca15a18f3a2108fb69982b4015ec4e89acffda` |
+| `scripts/propose_actions_classify.py` | `e9b8c13bac104d624a758e3a9ca470e2559f4a6452e095b7c6d0643fae466a06` |
+| `scripts/propose_actions_handoff_scan.py` | `f23e7ed90522da065570316da31c90d88f704bc721278034414484c6b17dbfa2` |
+| `scripts/record_goals_ext.py` | `dcf43ad8af4fbb5874b690c93f2669ff7bb308586d47766a8b85d7a9a376e4ca` |
+| `scripts/study_topic.py` | `76b8549dcac10ab1dd1277175842752a35eff4ff6bc4ce37f362c2c31f7fd172` |
+| `specs/AGET_PROJECT_PLAN_SPEC.md` | `72a15d2e77f0aaa12e82cf55983bce9942cce01a474524abcc851d6a9ea18c7b` |
+| `specs/CLI_SUBSYSTEM_SPEC.md` | `66c339826f466940277354a2f534d10957b3241f452238c4590808fd1d9a61e4` |
+| `specs/CLI_VOCABULARY.md` | `f70282c2fbc5e136c7773b450cc4297c9c7626a465a727710d39b2dca79e025c` |
+| `tests/test_close_authorization_guard.py` | `4cf231c7f5fd82f792f557b51de4ae504477bee959f31c7d9a3d7089c86e5e3e` |
+| `tests/test_propose_actions_handoff_scan.py` | `bfb36a8433c41908592354569365f103580c09824de7e7a1ec3dbc70029c1777` |
+| `tests/test_propose_actions_outcome_gating.py` | `06ece11958e199d672f868764cbdf1e5e25eb8e2547f2110db4251d4eb2fcafa` |
+| `.claude/skills/aget-expand-ontology/SKILL.md` | `693129a6257a3e4095c213aae9aaf920340b51f7d60388cc7e47c0ae6e4cbe48` |
+
+### Kept skill: local versus recorded release figure
+
+| Kept path | Local SHA-256 | Release SHA-256 recorded in v3.36 Limitations | Comparison |
+|---|---|---|---|
+| `.claude/skills/aget-expand-ontology/SKILL.md` | `693129a6257a3e4095c213aae9aaf920340b51f7d60388cc7e47c0ae6e4cbe48` | `624d82a238de48ff896a92b21ef497ab02a23ed17297c778bfaa85e5cb930282` | **DIFFER** |
+
+The difference is consistent with the recorded **KEEP** disposition. It does not
+identify the author or date of the local content. The skill was not edited. The
+release figure is the receipt's comparator, not an independently verified release
+hash. No full release-identity claim follows for the other 17 paths.
+
+### Local-refs-only trunk count and authorized divergence
+
+Command: `git rev-list --left-right --count origin/main...main`.
+Observed after the lesson/index commit `ad257a9` and before this addendum's
+commit: **`0 4`** (left: `origin/main`-only; right: `main`-only).
+
+No fetch was run. This compares existing local refs and establishes neither
+remote freshness nor remote landing. The four local-only commits, and this
+run's subsequent addendum and record commits, remain authorized local divergence
+under the receipt's separate-push arrangement and this run's no-push hold.
+**Lift condition:** a separately authorized supervisor push and a subsequent
+parity measurement. **Controller:** the supervisor. **Re-check:** during the
+later owner/supervisor review, before asserting remote landing or migration close.
+This run does not authorize or perform that outward action.
+
+### Reachability and remaining holds
+
+The new Framework lesson
+`.aget/evolution/L008_v335_v336_migration_reachability.md` and its index entry
+were committed as `ad257a9`; `.aget/evolution/index.json` now has `next_id: 9`.
+The lesson names v3.35.0, v3.36.0, their three migration commits, and this receipt.
+Both reachability counts remain **Not measured**. The attended owner session
+controls the deferred measurement; re-check when that session authorizes the
+search's actual read scope, before claiming measured reachability.
+
+Skipped under holds: `scripts/study_topic.py`, all probes and tests, release/tag
+verification, fetch, push, issue filing, and edits to protected files. No new
+behaviour or acceptance claim is made by this addendum.
