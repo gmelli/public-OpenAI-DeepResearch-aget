@@ -305,7 +305,7 @@ def test_wind_down_preserves_verified_denominator_and_skips(tmp_path, monkeypatc
     path.parent.mkdir(); path.write_text('')
     payload = {'status': 'warning', 'summary': {'total': 4, 'passed': 2,
                'skipped': 1, 'warnings': 1, 'errors': 0}}
-    monkeypatch.setattr(wd.subprocess, 'run', lambda *args, **kwargs:
+    monkeypatch.setattr(wd if hasattr(wd, 'run_health_process') else wd.subprocess, 'run_health_process' if hasattr(wd, 'run_health_process') else 'run', lambda *args, **kwargs:
                         SimpleNamespace(returncode=1, stdout=json.dumps(payload), stderr=''))
     result = wd.run_health_check(tmp_path)
     assert result['checks_total'] == 3 and result['checks_passed'] == 2
