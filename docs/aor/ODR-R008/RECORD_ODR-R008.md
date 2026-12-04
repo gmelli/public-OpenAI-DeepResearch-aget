@@ -17,3 +17,11 @@
 HOLD. Only a history rewrite clears the blocker: a rebase onto origin/main, which drops the patch-identical duplicate. The run's gates reserve that for the principal. A merge commit was rejected because it would break "single line of history" in a repo that has 0 merge commits.
 
 Predicted rebase outcome: conflict-free, the final tree is unchanged, and the result is linear with behind 0.
+
+## Outcome (after the principal's line)
+The principal authorized a rebase onto origin/main that drops the patch-identical duplicate, with no push.
+- Executed: Git skipped the duplicate as already applied, and 26 commits were replayed with no conflicts.
+- Final tree: identical to the pre-rebase tree (same tree hash).
+- History: linear, behind 0, 0 merge commits. Working tree clean.
+- Tests: 634 passed, 2 skipped, 0 failed.
+- Nothing was pushed.
