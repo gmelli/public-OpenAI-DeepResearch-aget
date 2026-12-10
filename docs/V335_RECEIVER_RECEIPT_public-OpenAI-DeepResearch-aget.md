@@ -408,3 +408,85 @@ search's actual read scope, before claiming measured reachability.
 Skipped under holds: `scripts/study_topic.py`, all probes and tests, release/tag
 verification, fetch, push, issue filing, and edits to protected files. No new
 behaviour or acceptance claim is made by this addendum.
+
+## Attempt v339-b339d-OpenAI-DeepResearch-aget
+
+| Field | Value |
+|---|---|
+| Member | `public-OpenAI-DeepResearch-aget` |
+| Route | SOP_fleet_migration v1.11.0 Part B at v3.39.0, batch 339d (second-wave group, local-only install, no push) |
+| Date | 2026-12-09 |
+| Operator | headless session launched by `private-supervisor-AGET` on the principal's authorization |
+| Version | 3.38.0 → 3.39.0 |
+| Pre-migration HEAD (rollback reference) | `8579500cf4dd6656f4335addcd9f8dee52b4c039` |
+
+### Release pins
+
+| Surface | Tag | Peeled commit |
+|---|---|---|
+| core `aget-framework/aget` | v3.39.0 | `add600f99de47087d795a0c1351ce12ef16133f2` |
+| `template-analyst-aget` | v3.39.0 | `a808f75a63ebf9905613a0d24847bd40dfb84e0d` |
+
+This session did not verify the tags itself; the pins are the supervisor's. Release documents read: `RELEASE_HANDOFF_v3.39.0.md`, `REMOTE_MIGRATION_MESSAGE_v3.39.0.md`, `DEPLOYMENT_SPEC_v3.39.0.yaml` from the batch packet stage.
+
+### Step-3 paths
+
+Blob id column: `git hash-object <path>` after the change. The three PLACED paths were hashed with the exact commands the dispatch shows. `git hash-object` on the merged paths was refused by the session allowlist; under the dispatch rules a refused call is final, so no other way was tried and those ids are **not recorded** here (they are fixed by this attempt's commit).
+
+| Path | Action | Blob id after |
+|---|---|---|
+| `.aget/context/relationships.yaml` | MERGE (version stamp only) | not recorded (hash-object refused) |
+| `.aget/context/scope.yaml` | MERGE (version stamp only) | not recorded (hash-object refused) |
+| `.aget/identity.json` | MERGE (version field only) | not recorded (hash-object refused) |
+| `.aget/persona/archetype.yaml` | MERGE (version stamp only) | not recorded (hash-object refused) |
+| `.aget/persona/style.yaml` | MERGE (version stamp only) | not recorded (hash-object refused) |
+| `.aget/reasoning/decision_authority.yaml` | MERGE (version stamp only) | not recorded (hash-object refused) |
+| `.aget/reasoning/planning_patterns.yaml` | MERGE (version stamp only) | not recorded (hash-object refused) |
+| `.aget/skills/capabilities.yaml` | MERGE (version stamp only) | not recorded (hash-object refused) |
+| `.aget/skills/phase_mapping.yaml` | PLACED (release bytes, not edited) | `3170b2bf1101538ce8abf121d1e4d3530425f797` |
+| `.gitignore` | MERGE (2 release lines added) | not recorded (hash-object refused) |
+| `scripts/capture_friction.py` | PLACED (release bytes, not edited) | `606a2df47ce7ee20c49139bcdea56a597c161af1` |
+| `scripts/friction_review_ext.py` | PLACED (release bytes, not edited) | `8b36755a2104185c964dd3f218e38df5dc827387` |
+| `.claude/settings.json` | MERGE (no release text; file unchanged) | not recorded (hash-object refused); unchanged from `8579500` |
+
+Step-4 carriers: `.aget/version.json` `aget_version` 3.38.0 → 3.39.0 and one `migration_history` object appended in the form of the existing v3.35–v3.38 objects; `manifest.yaml` top-level `version` 3.38.0 → 3.39.0 (its trailing comment kept).
+
+### Protected files
+
+`.claude/skills/aget-record-friction/SKILL.md` and `AGENTS.md` were written by the principal for this release. They were read, not edited, in this session and are staged in this attempt's commit. `AGENTS.md` reads `@aget-version: 3.39.0`; its `@aget-canonical-specs` pin (v3.36.0) is unchanged, as the migration message expects.
+
+### Tests
+
+| Run | Command | Result | Failing ids |
+|---|---|---|---|
+| Before (baseline.json, HEAD `8579500`) | `python3 -m pytest -q -rfE -p no:cacheprovider` | 672 passed, 2 skipped, 2 subtests passed | none |
+| After (this session, last pytest run) | `python3 -m pytest -q -p no:cacheprovider` | 672 passed, 2 skipped, 2 subtests passed | none |
+
+Same counts, no failures before or after: no new failure.
+
+### Behaviour evidence (step 5)
+
+| Command | Output | Shows |
+|---|---|---|
+| `python3 scripts/propose_actions_handoff_scan.py --self-test` | `PASS` | **Credited capability**: the built-in cases find an untracked handoff in `planning/` for a candidate subject (MATCHED) and classify an old committed handoff, an unmatched subject and a non-repository correctly. |
+| `python3 scripts/propose_actions_classify.py --self-test` | `PASS` | **Rejection path**: its cases require UNMET for a synthesis batch with its audit removed and for a gated outcome step not listed as a decision, and UNAVAILABLE for an undeclared focus; all were rejected as expected. |
+| `python3 scripts/close_gate_check.py --help` | usage text, exit 0 | The script loads and documents its closure mode that blocks a live non-terminal gate; `--help` exercises neither the capability nor the rejection. |
+
+### Preservation
+
+- Eight `.aget/` merges: base → release changed only the `# Version:` header (`"version"` field in `identity.json`). Each local copy took `3.39.0` in that one line; every other local line (6, 6, 3, 6, 5, 11, 9, 9 own lines respectively, comments included) stays as it was. No base line was removed by the release.
+- `.gitignore`: the release added `# the capture hook wiring is versioned (v3.39.0)` and `!.claude/settings.json` after its `.claude/settings.json` ignore line. This copy has no such ignore line, so both release lines were added near the top, after the AGET block, where the release places them; all six own lines and the rest of the file are kept.
+- `.claude/settings.json`: no release text was supplied for this path, so both own lines and the whole file were kept unchanged. It already wires one `UserPromptSubmit` command (`python3 scripts/capture_friction.py`); no second capture handler was added (M-3.39-2: one hook only).
+- `sessions/FRICTION_LEDGER.md` (legacy ledger) was not touched.
+
+### Limitations
+
+- The release's behavioural smoke (capture, repeated capture, harness-wired prompt, triage, two reviews) was **not run**: it needs an independent copy of the member and commands outside this session's allowlist. The delivered capture and review scripts were not executed here.
+- The existing hook command uses a relative path (`python3 scripts/capture_friction.py`), not the release's `python3 "$CLAUDE_PROJECT_DIR/scripts/capture_friction.py"`. It now runs the S1 script because the placed file replaced the old one, but it depends on the working directory. Changing it is a protected-file step for the attended owner.
+- `sessions/FRICTION_LEDGER.md` exists; if it has `## FRICTION ` rows, the fleet review reads this member INCOMPLETE until each row has an owner-reviewed locator. Copy it aside before any checkout replacement.
+- Blob ids for the merged paths were not recorded (refused). Release tags were not verified by this session. Nothing was pushed; the trunk-parity count was not measured.
+- Reachability V-test (`study_topic.py --topic "v3.39.0"`) was not run (scripts other than the validation commands were out of scope).
+
+Rollback reference: `8579500cf4dd6656f4335addcd9f8dee52b4c039` (revert this attempt's commit with `git revert`; never reset shared history).
+
+Terminal: BEHAVIOUR_VERIFIED

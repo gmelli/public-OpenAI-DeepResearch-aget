@@ -4,6 +4,9 @@
 .aget/checkpoints/
 .session_state.*
 
+# the capture hook wiring is versioned (v3.39.0)
+!.claude/settings.json
+
 # Python
 __pycache__/
 *.py[cod]
