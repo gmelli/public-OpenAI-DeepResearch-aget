@@ -1,6 +1,6 @@
 # Agent Configuration
 
-@aget-version: 3.39.0
+@aget-version: 3.39.1
 @aget-canonical-specs: https://github.com/aget-framework/aget/tree/v3.36.0/specs — reliance-only conformance
 
 

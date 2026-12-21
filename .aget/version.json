@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "aget_version": "3.39.0",
+  "aget_version": "3.39.1",
   "aget_short_name": "ODR",
   "portfolio": "main",
   "agent_name": "public-OpenAI-DeepResearch-aget",
@@ -466,6 +466,14 @@
       "date": "2026-12-09",
       "route": "SOP_fleet_migration v1.11.0 Part B at v3.39.0, batch 339d (second-wave group, local-only install, no push)",
       "attempt": "v339-b339d-OpenAI-DeepResearch-aget"
+    },
+    {
+      "version": "3.39.1",
+      "from_version": "3.39.0",
+      "to_version": "3.39.1",
+      "date": "2026-12-20",
+      "route": "v3.39.1 Wave 2 batch 33911d (SUP-R170)",
+      "attempt": "v339-b33911d-OpenAI-DeepResearch-aget"
     }
   ],
   "supervisor": "private-supervisor-AGET",

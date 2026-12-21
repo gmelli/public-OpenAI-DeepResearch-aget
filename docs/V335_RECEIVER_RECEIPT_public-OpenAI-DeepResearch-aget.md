@@ -490,3 +490,88 @@ Same counts, no failures before or after: no new failure.
 Rollback reference: `8579500cf4dd6656f4335addcd9f8dee52b4c039` (revert this attempt's commit with `git revert`; never reset shared history).
 
 Terminal: BEHAVIOUR_VERIFIED
+
+## Attempt v339-b33911d-OpenAI-DeepResearch-aget
+
+| Field | Value |
+|---|---|
+| Member | `public-OpenAI-DeepResearch-aget` |
+| Route | v3.39.1 Wave 2 batch 33911d (SUP-R170) |
+| Date | 2026-12-20 |
+| Operator | headless session launched by `private-supervisor-AGET` on the principal's authorization |
+| Version | 3.39.0 → 3.39.1 |
+| Pre-migration HEAD (rollback reference) | `994d55d69db9c57aa99c6b5375a2574ed1a0365e` |
+
+### Release pins
+
+| Surface | Tag | Peeled commit |
+|---|---|---|
+| core `aget-framework/aget` | v3.39.1 | `59eb9c963466cf92a68655ad5f68048a6ea5e446` |
+| `template-analyst-aget` | v3.39.1 | `cfb6de407c97f81cb6e8ec4bb99a51080d5e5eb4` |
+
+The pins are the supervisor's; this session did not verify the tags. The release documents named in the dispatch (`RELEASE_HANDOFF_v3.39.1.md`, `REMOTE_MIGRATION_MESSAGE_v3.39.1.md`, `DEPLOYMENT_SPEC_v3.39.1.yaml`) were not opened in this session; the work followed the dispatch's own step list.
+
+### Step-3 paths
+
+Blob ids come from `git hash-object <path>` after the change. `git hash-object` is not permitted for merged files, so those ids are not recorded.
+
+| Path | Action | Blob id after |
+|---|---|---|
+| `.aget/context/relationships.yaml` | MERGE (`# Version: 3.39.1`) | not recorded: git hash-object is not permitted for merged files |
+| `.aget/context/scope.yaml` | MERGE (`# Version: 3.39.1`) | not recorded: git hash-object is not permitted for merged files |
+| `.aget/identity.json` | MERGE (`"version": "3.39.1"`) | not recorded: git hash-object is not permitted for merged files |
+| `.aget/persona/archetype.yaml` | MERGE (`# Version: 3.39.1`) | not recorded: git hash-object is not permitted for merged files |
+| `.aget/persona/style.yaml` | MERGE (`# Version: 3.39.1`) | not recorded: git hash-object is not permitted for merged files |
+| `.aget/reasoning/decision_authority.yaml` | MERGE (`# Version: 3.39.1`) | not recorded: git hash-object is not permitted for merged files |
+| `.aget/reasoning/planning_patterns.yaml` | MERGE (`# Version: 3.39.1`) | not recorded: git hash-object is not permitted for merged files |
+| `.aget/skills/capabilities.yaml` | MERGE (`# Version: 3.39.1`) | not recorded: git hash-object is not permitted for merged files |
+| `.aget/skills/phase_mapping.yaml` | PLACED (release bytes, not edited) | `8e639cc9729d476374a718cd5faeca4508b68d02` |
+| `scripts/capture_friction.py` | PLACED (release bytes, not edited) | `93bf3000fc319eaa77de6c30b4cd5d554fe1b437` |
+| `scripts/friction_review_ext.py` | PLACED (release bytes, not edited) | `25c1342027626c4d12e5a5faf7bcf426bff1f16e` |
+| `scripts/wind_down.py` | PLACED (release bytes, not edited) | `8221e7a17046aef53c468210f958a7a0eed5f93b` |
+| `tests/_friction_capture_fixture.py` | PLACED (new, release bytes) | `af6664258a60c17729d35bf15cda07cc5e0cd0b6` |
+| `tests/test_friction_capture_event_id.py` | PLACED (new, release bytes) | `3654eeaedb90626e9b475441bb6cee3d59bb76bc` |
+| `tests/test_friction_capture_recovery_mark.py` | PLACED (new, release bytes) | `7d1d201904b1b19a84f537ce3cbe71985ca69c0b` |
+| `tests/test_friction_review_weak_hash_b324.py` | PLACED (new, release bytes) | `312c23e9a1a6763481db8083b51813965329d5dc` |
+| `tests/test_wind_down_same_minute.py` | PLACED (new, release bytes) | `14db05af3f1b71aa65e8dac6ba51aef0ada0e741` |
+
+Step-4 carriers: `.aget/version.json` `aget_version` 3.39.0 → 3.39.1, and one `migration_history` object appended in the form of the preceding entries (version 3.39.1, from 3.39.0, date 2026-12-20, route `v3.39.1 Wave 2 batch 33911d (SUP-R170)`, attempt `v339-b33911d-OpenAI-DeepResearch-aget`). `manifest.yaml` top-level `version` 3.39.0 → 3.39.1, trailing comment kept.
+
+### Protected files
+
+`AGENTS.md` was written by the principal (reads `@aget-version: 3.39.1`). It was read, not edited, and is staged unedited.
+
+### Tests
+
+| Run | Command | Result | Failing ids |
+|---|---|---|---|
+| Before (baseline.json, HEAD `994d55d`) | `python3 -m pytest -q -rfE -p no:cacheprovider` | 672 passed, 2 skipped, 2 subtests passed | none |
+| After (this session, last pytest run) | `python3 -m pytest -q -p no:cacheprovider` | 707 passed, 2 skipped, 2 subtests passed | none |
+
+No failure before or after. The 35 extra passes are the five placed test files.
+
+### Behaviour evidence (step 5)
+
+| Command | Output | Shows |
+|---|---|---|
+| `python3 scripts/propose_actions_handoff_scan.py --self-test` | `PASS` | **Credited capability**: the handoff scan's built-in cases classify untracked, committed, unmatched and non-repository inputs as expected. |
+| `python3 scripts/propose_actions_classify.py --self-test` | `PASS` | **Rejection path**: its cases require UNMET or UNAVAILABLE for batches that fail the gate, and those were rejected as expected. |
+| `python3 scripts/close_gate_check.py --help` | usage text, exit 0 | The script loads and documents its closure mode; `--help` exercises neither the capability nor a rejection. |
+
+The placed friction and wind-down tests (same-minute wind-down, capture event id, recovery mark, weak-hash review) pass inside the full suite.
+
+### Preservation
+
+- Eight `.aget/` merges: only the release's version line (`# Version:` header, or the `"version"` field in `identity.json`) changed from 3.39.0 to 3.39.1. Every other local line (6, 6, 3, 6, 5, 11, 9, 9 own lines respectively, comments included) is kept. The release's single changed line was present in each merged file.
+- No other path was touched. `sessions/friction_captures.md` is already ignored by this repository's `.gitignore` (rule added in commit `9306a54`) and is not tracked. This repository is public on GitHub and that file holds verbatim notes, so it was not staged, force-added, committed or pushed. `.gitignore` was not edited.
+
+### Limitations
+
+- Release tags were not verified by this session. The release documents were not opened.
+- Blob ids for the eight merged paths are not recorded (not permitted).
+- The release's behavioural smoke for capture and wind-down was not run beyond the suite and the three validation commands.
+- Reachability V-test (`study_topic.py --topic "v3.39.1"`) and trunk-parity were not run. Nothing was pushed.
+
+Rollback reference: `994d55d69db9c57aa99c6b5375a2574ed1a0365e` (revert this attempt's commit with `git revert`; never reset shared history).
+
+Terminal: BEHAVIOUR_VERIFIED
