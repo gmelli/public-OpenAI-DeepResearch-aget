@@ -478,7 +478,7 @@
   ],
   "supervisor": "private-supervisor-AGET",
   "manifest_version": "3.0",
-  "updated": "2026-08-31",
+  "updated": "2026-12-20",
   "archetype": "analyst",
   "specialization": "ai-research",
   "template": "template-analyst-aget",
