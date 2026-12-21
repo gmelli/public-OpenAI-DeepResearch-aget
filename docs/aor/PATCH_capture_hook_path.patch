@@ -1,0 +1,13 @@
+diff --git a/.claude/settings.json b/.claude/settings.json
+index 90f8fea..0bd872d 100644
+--- a/.claude/settings.json
++++ b/.claude/settings.json
+@@ -5,7 +5,7 @@
+         "hooks": [
+           {
+             "type": "command",
+-            "command": "python3 scripts/capture_friction.py",
++            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/capture_friction.py\"",
+             "timeout": 10
+           }
+         ]

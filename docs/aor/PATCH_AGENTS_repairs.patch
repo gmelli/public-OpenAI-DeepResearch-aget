@@ -1,0 +1,53 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 76f74af..e2404ff 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -26,7 +26,10 @@ Works with Claude Code, Codex CLI, Gemini CLI, and other CLI coding agents.
+ 
+ ## Project Context
+ 
++public-OpenAI-DeepResearch-aget (DeepThink): cognitive research agent.
+ 
++Experimental agent designed around a dual OpenAI research engine. The engine's code is not in this
++repository (see README.md §Status). Supports inter-agent collaboration via the handoff protocol.
+ 
+ ## v3.18.0 Adoption (FLEET-UPG-016R remediated 2026-05-17)
+ 
+@@ -34,10 +37,7 @@ Per `RELEASE_HANDOFF_v3.18.0.md` §Upgrade Guide adoption streams:
+ 
+ | Stream | Status | Note |
+ |--------|--------|------|
+-public-OpenAI-DeepResearch-aget (DeepThink) - Cognitive research agent - v3.21.0
+-
+-Experimental agent with dual OpenAI implementation for advanced research capabilities.
+-Supports inter-agent collaboration via handoff protocol.| `AGET_MEMORY_SURFACE_SPEC v0.2.0` reference | **Adopted (reference-only)** | Canonical at `~/github/aget-framework/aget/specs/AGET_MEMORY_SURFACE_SPEC.md`; status DRAFT pending cross-fleet review; MEMORY consumers track L335 harness-vs-KB taxonomy |
++| `AGET_MEMORY_SURFACE_SPEC v0.2.0` reference | **Adopted (reference-only)** | Canonical at `~/github/aget-framework/aget/specs/AGET_MEMORY_SURFACE_SPEC.md`; status DRAFT pending cross-fleet review; MEMORY consumers track L335 harness-vs-KB taxonomy |
+ | Verb-registry awareness (11 new §Hierarchy Decisions pairs) | **Acknowledged** | Canonical at `~/github/aget-framework/aget/ontology/DESIGN_DIRECTION_skill_verb_vocabulary.md`; L954 5-line pre-check applies when authoring new skills |
+ | L961 channel wiring (HANDOFF-Deferral Discipline) | **OPTIONAL — deferred adoption** | Per D-FU016-3=b OPTIONAL per-agent. Defers Channel 1+2+4 implementation; adoption rate tracked at v3.19 |
+ | `/aget-create-initiative` STRICT skill | **Adopted** | Skill present at `.claude/skills/aget-create-initiative/`; added to Structural Skill Routing table per D-FU016-4=ALL cohort |
+@@ -192,7 +192,6 @@ python3 .aget/tools/handoff_context.py \
+ ```bash
+ # Check this configuration's size
+ wc -c AGENTS.md
+-# Current: ~4k chars (well under 35k warning threshold)
+ # Target: <35,000 chars (warning threshold)
+ # Limit: 40,000 chars (hard limit)
+ ```
+@@ -298,7 +297,7 @@ At every fleet-upgrade / self-upgrade close, run all three:
+ 
+ | V-test | Command | Pass |
+ |--------|---------|------|
+-| **Reachability** | `python3 scripts/study_topic.py --topic "v<version>"` | ≥1 artifact. **0 artifacts = verified but unfindable — not closed.** Commit bodies and `.aget/version.json` are provenance, not retrieval; `/aget-study-topic` reads neither. Remediate with `/aget-record-lesson`, then re-run. |
++| **Reachability** | `python3 scripts/study_topic.py --topic "v<version>"` | ≥1 artifact **in this repository** that names the migration commit or receipt; a match only in the canonical framework copy does not count (L009). **0 artifacts = verified but unfindable — not closed.** Commit bodies and `.aget/version.json` are provenance, not retrieval; `/aget-study-topic` reads neither. Remediate with `/aget-record-lesson`, then re-run. |
+ | **Trunk-parity** | `git rev-list --left-right --count origin/main...main` | `0 0`, **or** the close note states the authorized divergence and its lift condition. "Committed" ≠ "landed" (false-green class 5, `gmelli/aget-aget#2072`). |
+ | **Executed, not just delivered** | run each payload script once | Hash-match proves delivery, not capability. A delivered-never-executed script is false-green class 3. Beware `exit=0` from a missing binary (class 4). |
+ 
+@@ -307,7 +306,7 @@ this fleet has ≥4 trackers with overlapping numbers (`aget-framework/aget` top
+ `gmelli/aget-aget` at #2072+), and the resolution target is whatever tracker the *reading*
+ seat defaults to, not the writing seat's. Bare `gh#2009` cost four probes.
+ Learnings: `seat:L###` for any L-doc not in this seat's own `.aget/evolution/`, per the
+-supervisor's convention. This seat holds L001–L006 only; a bare `L335` fails today and will
++supervisor's convention. This seat's own L-docs are listed in `.aget/evolution/index.json`; a bare `L335` fails today and will
+ resolve **plausibly wrong** the moment this seat files its own L335 — the severe variant, not
+ the loud one.
+ 
