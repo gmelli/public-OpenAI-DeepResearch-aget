@@ -46,3 +46,6 @@ tmp.json
 # Private exploration space (AGENTS.md §Workspace convention, gh#1819)
 # The convention asserted workspace/ was gitignored; it was not. Wired 2026-07-29.
 workspace/
+
+# Local friction-capture file holds quoted prompt text; never commit to this public repo
+sessions/friction_captures.md
