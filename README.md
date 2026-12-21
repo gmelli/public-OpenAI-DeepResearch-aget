@@ -1,14 +1,22 @@
 # OpenAI DeepResearch AGET Cognitive Agent
 
-A sophisticated cognitive research agent that combines OpenAI's Agents orchestration with Deep Research API, enhanced with continuous learning and intelligent routing.
+A cognitive research agent designed to combine OpenAI's Agents orchestration with the Deep Research API, with continuous learning and intelligent routing.
 
-**AGET Framework Version**: v3.33.1 | **Archetype**: Analyst
+**AGET Framework Version**: see `aget_version` in [.aget/version.json](.aget/version.json) | **Archetype**: Analyst
 
-## 🧠 About DeepThink
+## 📌 Status
+
+**The research engine described below is a design. Its code is not in this repository.** The packages `src/core`, `src/apis` and `src/agents` hold only an `__init__.py` that imports modules which were never committed, so importing them fails. There is no `requirements.txt` and nothing to install.
+
+What works today is the agent itself: its instructions ([AGENTS.md](AGENTS.md)), skills (`.claude/skills/`), session and health scripts (`scripts/`), and recorded lessons (`.aget/evolution/`). See [Working With This Repository](#-working-with-this-repository).
+
+The sections marked *(design)* describe the intended behavior, not measured results.
+
+## 🧠 About DeepThink *(design)*
 
 DeepThink is a meticulous research companion that doesn't just answer questions - it learns, adapts, and improves with every interaction. Built on the proven OpenAI_DeepResearch dual-implementation architecture, it intelligently routes queries to the optimal research method and continuously refines its strategies.
 
-## ✨ Key Features
+## ✨ Key Features *(design)*
 
 ### Dual Research Engines
 - **OpenAI Agents System**: Multi-agent orchestration for technical queries (30-60s)
@@ -25,20 +33,25 @@ DeepThink is a meticulous research companion that doesn't just answer questions 
 - **Synthesis Engine**: Combines multiple information streams
 - **Citation Management**: Professional-grade citations with validation
 
-## 🚀 Quick Start
+## 🚀 Working With This Repository
 
-### Installation
+Requires Python 3 and Git. The commands below run from the repository root; the test command also needs `pytest`.
+
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/OpenAI-DeepResearch-aget.git
-cd OpenAI-DeepResearch-aget
+git clone https://github.com/gmelli/public-OpenAI-DeepResearch-aget.git
+cd public-OpenAI-DeepResearch-aget
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Set up environment
-export OPENAI_API_KEY="your-api-key"
+python3 scripts/wake_up.py                       # session briefing
+python3 scripts/health_check.py                  # structure and governance checks
+python3 scripts/study_topic.py --topic "routing" # search the knowledge base
+python3 -m pytest tests -q                       # test suite
 ```
+
+To work with the agent, open the repository in a coding agent that reads `AGENTS.md`, such as Claude Code or Codex CLI.
+
+## 🧪 Intended Research Interface *(design)*
+
+None of the Python below runs yet.
 
 ### Basic Usage
 ```python
@@ -57,7 +70,7 @@ print(f"Research findings: {result.content}")
 print(f"Citations: {result.citations}")
 ```
 
-## 🏗️ Architecture
+## 🏗️ Architecture *(design)*
 
 ### Three-Tier Design
 1. **Research Layer**: OpenAI Agents + Deep Research API
@@ -71,7 +84,7 @@ Query → Analyzer → Router → Research Engine → Synthesizer → Memory →
          └──────────── Learning Feedback Loop ─────────────────┘
 ```
 
-## 📊 Performance
+## 📊 Performance Targets *(design)*
 
 | Metric | OpenAI Agents | Deep Research API |
 |--------|--------------|-------------------|
@@ -80,7 +93,7 @@ Query → Analyzer → Router → Research Engine → Synthesizer → Memory →
 | Citations | Basic | Professional |
 | Customization | High | Medium |
 
-## 🎯 Use Cases
+## 🎯 Use Cases *(design)*
 
 ### Technical Implementation
 ```python
@@ -109,15 +122,15 @@ result = await agent.research(
 )
 ```
 
-## 📈 Continuous Learning
+## 📈 Continuous Learning *(design)*
 
-DeepThink improves through:
+DeepThink is meant to improve through:
 - **Pattern Recognition**: Learns optimal query-method mappings
 - **Source Evaluation**: Tracks reliability of information sources
 - **User Preferences**: Adapts to your research style
 - **Performance Metrics**: Optimizes for speed and quality
 
-## 🔧 Configuration
+## 🔧 Configuration *(design)*
 
 ### Environment Variables
 ```bash
@@ -140,14 +153,15 @@ agent = ResearchRouter(
 
 ## 📚 Documentation
 
-- [Architecture Guide](docs/architecture.md)
-- [API Reference](docs/api.md)
-- [Learning System](docs/learning.md)
-- [Integration Guide](docs/integration.md)
+- [Current state and future vision](DEEP_RESEARCH_AGENT.md)
+- [Implementation plan](IMPLEMENTATION_PLAN.md)
+- [Memory strategy](MEMORY_PERSISTENCE_STRATEGY.md)
+- [Working with other agents](CROSS_AGET_INTEGRATION.md)
+- [Recorded lessons](.aget/evolution/)
 
 ## 🤝 Contributing
 
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions are welcome. Please open an issue first to describe the change.
 
 ## 📄 License
 
