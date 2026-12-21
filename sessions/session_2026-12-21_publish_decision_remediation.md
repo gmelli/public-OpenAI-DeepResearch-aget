@@ -23,7 +23,7 @@ the local branch `decision/publish-33911d`. The push happened outside this sessi
 `00570293a10e5387f65b45cee0fc0df02d183469` when the second part began. The owner then ordered a batch of
 remediations and enhancements with a two-hour ceiling, followed by this close.
 
-**Outcome changed; measurement improved.** Gated acts still owed are listed under Pending work.
+**Outcome changed; measurement improved.** Gated acts still owed are listed under Pending Work.
 
 ## What was done
 
@@ -80,6 +80,7 @@ remediations and enhancements with a two-hour ceiling, followed by this close.
 | OBS-7 | `governance/SCOPE_BOUNDARIES.md` still holds the placeholder "[Define primary domain]" | Owner input needed |
 | OBS-8 | `CHANGELOG.md` stops at 3.33.1. It is the template's file, so it was not edited | Framework template |
 | OBS-9 | `test_identity_no_conflation_with_directory_name` fails in any clone whose folder has another name | Know this before reading a clone's test result |
+| OBS-10 | `wake_up.py` reads pending items only from the exact heading `## Pending Work` with bullets. `## Pending work` or a numbered list gives zero items and no warning. This note's first version hit that | Candidate framework issue; not checked for duplicates |
 
 ## Session Friction
 
@@ -91,10 +92,10 @@ remediations and enhancements with a two-hour ceiling, followed by this close.
 | A clone named `clone` produced a false test failure | avoidable | Confirmed with an unpatched control clone |
 | The close skill asks for a file-search tool this harness lacks | structural | Same as OBS-4 of the receiver-smoke note |
 
-## Pending work
+## Pending Work
 
-1. Apply the capture-hook patch.
-2. Apply the `AGENTS.md` patch.
-3. File the L009 issue through `/aget-file-issue`.
-4. Push `main`.
-5. Settle the licence conflict.
+- Owner decision: apply the capture-hook patch (`docs/aor/PATCH_capture_hook_path.patch`)
+- Owner decision: apply the `AGENTS.md` patch (`docs/aor/PATCH_AGENTS_repairs.patch`)
+- Owner decision: file the L009 issue through `/aget-file-issue` (`docs/aor/DRAFT_ISSUE_L009_reachability_identity.md`)
+- Owner decision: push `main`
+- Owner decision: settle the licence conflict (README says MIT, `LICENSE` is Apache 2.0)
