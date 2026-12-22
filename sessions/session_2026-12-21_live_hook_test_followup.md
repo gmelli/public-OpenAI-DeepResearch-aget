@@ -8,8 +8,6 @@ status: completed
 time_box_minutes: 30
 pending_work:
   - "Owner decision: push main"
-  - "Owner decision: apply docs/aor/PATCH_governance_placeholders.patch"
-  - "Owner decision: apply docs/aor/PATCH_remove_src_stubs.patch, or build the engine"
   - "Owner decision: post the two comments in docs/aor/DRAFT_COMMENTS_2093_3413.md"
   - "Owner decision: update the GitHub description"
 ---
@@ -78,10 +76,19 @@ is the batch authorization: scope, actions 1 to 6 below. Steps that need the own
 | The pairing check returned UNMET over one word | structural | See OBS-4 |
 | Patch whitespace warnings filled the test output | avoidable | Cosmetic |
 
+## Addendum: both patches applied
+
+After the close, the owner answered "Apply both". This supersedes "not applied" above.
+
+| Commit | Change |
+|---|---|
+| `8cfd312` | Governance files state the agent's purpose, goals and scope. Success metrics are still not set |
+| `4496a01` | The five `src/` stub files are gone, and the README says so |
+
+- Full suite with both applied: 707 passed, 2 skipped. Health check unchanged.
+
 ## Pending Work
 
 - Owner decision: push `main`
-- Owner decision: apply the governance text (`docs/aor/PATCH_governance_placeholders.patch`)
-- Owner decision: remove the unused `src/` stubs (`docs/aor/PATCH_remove_src_stubs.patch`) or build the engine
 - Owner decision: post the comments on `gmelli/aget-aget#2093` and `#3413` (`docs/aor/DRAFT_COMMENTS_2093_3413.md`)
 - Owner decision: replace the GitHub description, which says v2.5.0. Proposed: "Research agent on the AGET framework: AI developments and OpenAI research tooling. The dual-engine design is not built yet."
