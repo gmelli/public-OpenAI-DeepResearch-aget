@@ -165,7 +165,7 @@ Contributions are welcome. Please open an issue first to describe the change.
 
 ## 📄 License
 
-MIT License - see [LICENSE](LICENSE) for details.
+Apache License 2.0 - see [LICENSE](LICENSE) for details.
 
 ## 🙏 Acknowledgments
 

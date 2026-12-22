@@ -6,8 +6,7 @@ theme: "PUBLISH DECISION, THEN REMEDIATION BATCH"
 closed_by: aget-close-session/1.0.0
 status: completed
 time_box_minutes: 30
-pending_work:
-  - "Owner decision: licence conflict, README says MIT and LICENSE is Apache 2.0"
+pending_work: []
 ---
 
 # Session 2026-12-21: publish decision, then remediation batch
@@ -106,7 +105,8 @@ protected files were not edited.
 
 - The owner approved the push. GitHub `main` went from `0057029` to `c2b2a9d` (10 commits).
 - The owner approved the filing. L009 is `gmelli/aget-aget#3413`, with the draft's framing corrected first.
+- The owner chose Apache 2.0. The README line now matches `LICENSE`. This settles OBS-4.
 
 ## Pending Work
 
-- Owner decision: settle the licence conflict (README says MIT, `LICENSE` is Apache 2.0)
+None.
