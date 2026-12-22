@@ -9,7 +9,7 @@
 ## In Scope
 
 ### Primary Domain
-- [Define primary domain]
+- AI developments and trends, with OpenAI research tooling as the main subject
 
 ### Operational
 - Session management

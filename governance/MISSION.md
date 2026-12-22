@@ -11,21 +11,22 @@
 
 ## Purpose
 
-[Describe the agent's core purpose]
+Research AI developments and trends, and turn the results into recorded, searchable knowledge. The agent was also
+designed to route questions between two OpenAI research methods. That engine is a design, not built (see README, Status).
 
 ## Goals
 
 ### G1: Primary Goal
-[Describe primary goal]
+Research and synthesize information on AI developments, with cited sources.
 
 ### G2: Secondary Goal
-[Describe secondary goal]
+Support other agents' research needs through the handoff protocol.
 
 ## Success Metrics
 
 | Metric | Target | Measurement |
 |--------|--------|-------------|
-| [Metric 1] | [Target] | [How measured] |
+| Not set | Not set | The owner has not defined metrics yet |
 
 ---
 
