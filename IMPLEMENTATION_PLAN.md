@@ -1,5 +1,7 @@
 # OpenAI DeepResearch AGET v1.0 Implementation Plan
 
+> **Status: design, not built.** This plan was not carried out in this repository; the `src/` and `data/` files it names do not exist here. See [README, Status](README.md#-status).
+
 ## Five Incremental Steps to v1.0
 
 Each step is designed to be completed in 1-2 days, delivering value immediately while building toward the complete cognitive agent.

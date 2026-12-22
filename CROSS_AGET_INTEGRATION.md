@@ -1,5 +1,7 @@
 # Cross-AGET Integration Patterns
 
+> **Status: design, not built.** The `src/integrations/` and `src/orchestration/` code shown here does not exist in this repository. See [README, Status](README.md#-status).
+
 ## DeepThink ↔ llm-judge Integration
 
 ### Pattern 1: Quality Evaluation Pipeline

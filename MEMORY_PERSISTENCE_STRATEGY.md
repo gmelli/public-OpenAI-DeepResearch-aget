@@ -1,5 +1,7 @@
 # Memory Persistence Strategy for DeepThink
 
+> **Status: design, not built.** The memory files and code named here do not exist in this repository. See [README, Status](README.md#-status).
+
 ## Directory Structure Decision
 
 ### Chosen Approach: Hybrid Strategy

@@ -47,7 +47,7 @@ python3 scripts/study_topic.py --topic "routing" # search the knowledge base
 python3 -m pytest tests -q                       # test suite
 ```
 
-To work with the agent, open the repository in a coding agent that reads `AGENTS.md`, such as Claude Code or Codex CLI.
+To work with the agent, open the repository in a coding agent that reads `AGENTS.md`, such as Claude Code or Codex CLI. Start it from the repository root: Claude Code does not load this repository's hooks for a session started in a subfolder.
 
 ## 🧪 Intended Research Interface *(design)*
 

@@ -1,5 +1,7 @@
 # Deep Research Agent: Current State & Future Vision
 
+> **Status: design, not built.** The research engine and the capabilities described here were never committed to this repository. See [README, Status](README.md#-status).
+
 ## What I Am Today
 
 ### Current Role
