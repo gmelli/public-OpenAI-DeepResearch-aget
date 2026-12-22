@@ -7,8 +7,6 @@ closed_by: aget-close-session/1.0.0
 status: completed
 time_box_minutes: 30
 pending_work:
-  - "Owner decision: apply docs/aor/PATCH_capture_hook_path.patch"
-  - "Owner decision: apply docs/aor/PATCH_AGENTS_repairs.patch"
   - "Owner decision: file docs/aor/DRAFT_ISSUE_L009_reachability_identity.md via /aget-file-issue"
   - "Owner decision: push this session's commits on main"
   - "Owner decision: licence conflict, README says MIT and LICENSE is Apache 2.0"
@@ -92,10 +90,22 @@ remediations and enhancements with a two-hour ceiling, followed by this close.
 | A clone named `clone` produced a false test failure | avoidable | Confirmed with an unpatched control clone |
 | The close skill asks for a file-search tool this harness lacks | structural | Same as OBS-4 of the receiver-smoke note |
 
+## Addendum: both patches applied
+
+After the close, the owner answered "Apply both". This supersedes the statements above that the two
+protected files were not edited.
+
+| Commit | Change |
+|---|---|
+| `1129447` | `.claude/settings.json`: the capture hook finds its script from any folder |
+| `d753e0f` | `AGENTS.md`: table repaired, stale lines removed, reachability rule tightened |
+
+- Full suite with both patches: 707 passed, 2 skipped.
+- The hook command as stored exits 0 from the root, `docs` and `.aget/evolution`. The old one exits 2 from `docs`.
+- Not tested: the hook firing inside the live app.
+
 ## Pending Work
 
-- Owner decision: apply the capture-hook patch (`docs/aor/PATCH_capture_hook_path.patch`)
-- Owner decision: apply the `AGENTS.md` patch (`docs/aor/PATCH_AGENTS_repairs.patch`)
 - Owner decision: file the L009 issue through `/aget-file-issue` (`docs/aor/DRAFT_ISSUE_L009_reachability_identity.md`)
 - Owner decision: push `main`
 - Owner decision: settle the licence conflict (README says MIT, `LICENSE` is Apache 2.0)
