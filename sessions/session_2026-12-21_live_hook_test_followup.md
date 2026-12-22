@@ -7,8 +7,6 @@ closed_by: aget-close-session/1.0.0
 status: completed
 time_box_minutes: 30
 pending_work:
-  - "Owner decision: push main"
-  - "Owner decision: post the two comments in docs/aor/DRAFT_COMMENTS_2093_3413.md"
   - "Owner decision: update the GitHub description"
 ---
 
@@ -87,8 +85,11 @@ After the close, the owner answered "Apply both". This supersedes "not applied" 
 
 - Full suite with both applied: 707 passed, 2 skipped. Health check unchanged.
 
+## Addendum: pushed, and both comments posted
+
+- The owner approved the push. GitHub `main` went from `b033f2d` to `c3540f5` (6 commits).
+- The owner approved the comments on `gmelli/aget-aget#2093` and `#3413`. This closes CF-09.
+
 ## Pending Work
 
-- Owner decision: push `main`
-- Owner decision: post the comments on `gmelli/aget-aget#2093` and `#3413` (`docs/aor/DRAFT_COMMENTS_2093_3413.md`)
 - Owner decision: replace the GitHub description, which says v2.5.0. Proposed: "Research agent on the AGET framework: AI developments and OpenAI research tooling. The dual-engine design is not built yet."

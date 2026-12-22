@@ -7,7 +7,7 @@ updates the rows in `V3371_CLOSE_CARRYFORWARD.md`, which stays as written.
 |---|---|---|
 | CF-06 | **Closed** | v3.35.0 release identity established for every file taken from the release |
 | CF-07 | **Closed** | v3.36.0 release identity established for every file taken from the release |
-| CF-09 | **Review done, filing not needed as a separate issue** | Every mechanism claim still holds. Recommended route: a comment on `gmelli/aget-aget#3413` (`DRAFT_COMMENTS_2093_3413.md`), which needs the owner's approval |
+| CF-09 | **Closed** | Every mechanism claim still holds. Posted as a comment on `gmelli/aget-aget#3413` with the owner's approval (`DRAFT_COMMENTS_2093_3413.md`), not as a separate issue |
 | CF-01 | Still open | `gmelli/aget-aget#2009` is open. Framework controls it. Re-check at the next migration |
 
 ## CF-06 and CF-07: how it was measured

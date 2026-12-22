@@ -1,8 +1,8 @@
 # DRAFT - NOT FILED; superseded 2026-12-21
 
 Reviewed in `DISPOSITION_CF-06-07-09.md`. The mechanism claims still hold; the claim that reachability cannot
-be measured is outdated. Recommended route: the shorter comment for `gmelli/aget-aget#3413` in
-`DRAFT_COMMENTS_2093_3413.md`, not a separate issue. The original draft is kept below.
+be measured is outdated. Posted instead as a shorter comment on `gmelli/aget-aget#3413`; see
+`DRAFT_COMMENTS_2093_3413.md`. The original draft is kept below.
 
 ---
 
