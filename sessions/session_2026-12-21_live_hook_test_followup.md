@@ -6,8 +6,7 @@ theme: "LIVE HOOK TEST AND FOLLOW-UP BATCH"
 closed_by: aget-close-session/1.0.0
 status: completed
 time_box_minutes: 30
-pending_work:
-  - "Owner decision: update the GitHub description"
+pending_work: []
 ---
 
 # Session 2026-12-21: live hook test and follow-up batch
@@ -89,7 +88,5 @@ After the close, the owner answered "Apply both". This supersedes "not applied" 
 
 - The owner approved the push. GitHub `main` went from `b033f2d` to `c3540f5` (6 commits).
 - The owner approved the comments on `gmelli/aget-aget#2093` and `#3413`. This closes CF-09.
-
-## Pending Work
-
-- Owner decision: replace the GitHub description, which says v2.5.0. Proposed: "Research agent on the AGET framework: AI developments and OpenAI research tooling. The dual-engine design is not built yet."
+- The owner approved the new GitHub description, and it is set.
+- Nothing from this session is pending.
