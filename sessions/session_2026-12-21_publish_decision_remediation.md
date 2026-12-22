@@ -75,7 +75,7 @@ remediations and enhancements with a two-hour ceiling, followed by this close.
 | OBS-7 | `governance/SCOPE_BOUNDARIES.md` still holds the placeholder "[Define primary domain]" | Owner input needed |
 | OBS-8 | `CHANGELOG.md` stops at 3.33.1. It is the template's file, so it was not edited | Framework template |
 | OBS-9 | `test_identity_no_conflation_with_directory_name` fails in any clone whose folder has another name | Know this before reading a clone's test result |
-| OBS-10 | `wake_up.py` reads pending items only from the exact heading `## Pending Work` with bullets. `## Pending work` or a numbered list gives zero items and no warning. This note's first version hit that | Candidate framework issue; not checked for duplicates |
+| OBS-10 | `wake_up.py` reads pending items only under a heading containing `Pending Work`, with that capitalisation. `## Pending work` gives zero items and no warning. Under the right heading, a numbered list gives only its first item, and a placeholder such as "None." is shown as an item. This note hit the first and the last | Candidate framework issue; not checked for duplicates |
 
 ## Session Friction
 
@@ -106,7 +106,4 @@ protected files were not edited.
 - The owner approved the push. GitHub `main` went from `0057029` to `c2b2a9d` (10 commits).
 - The owner approved the filing. L009 is `gmelli/aget-aget#3413`, with the draft's framing corrected first.
 - The owner chose Apache 2.0. The README line now matches `LICENSE`. This settles OBS-4.
-
-## Pending Work
-
-None.
+- Nothing from this session is pending.
