@@ -6,7 +6,7 @@ A cognitive research agent designed to combine OpenAI's Agents orchestration wit
 
 ## 📌 Status
 
-**The research engine described below is a design. Its code is not in this repository.** The packages `src/core`, `src/apis` and `src/agents` hold only an `__init__.py` that imports modules which were never committed, so importing them fails. There is no `requirements.txt` and nothing to install.
+**The research engine described below is a design. Its code is not in this repository.** There is no `src/` package, no `requirements.txt` and nothing to install.
 
 What works today is the agent itself: its instructions ([AGENTS.md](AGENTS.md)), skills (`.claude/skills/`), session and health scripts (`scripts/`), and recorded lessons (`.aget/evolution/`). See [Working With This Repository](#-working-with-this-repository).
 
