@@ -1,4 +1,11 @@
-# DRAFT - NOT FILED; must be filed via /aget-file-issue (routing_mode: lesson_first)
+# FILED as `gmelli/aget-aget#3413` on 2026-12-21 via /aget-file-issue (routing_mode: lesson_first)
+
+The filed text corrects this draft and supersedes it. The draft presents the reachability test as a
+framework test. A search on filing day found the rule only in this repository's `AGENTS.md`. The
+framework defect is narrower: `study_topic.py` counts canonical and local matches together without
+labelling them. The original draft is kept below.
+
+---
 
 **Title:** Migration reachability test passes on a canonical document that is not the receiver's evidence
 

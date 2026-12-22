@@ -7,8 +7,6 @@ closed_by: aget-close-session/1.0.0
 status: completed
 time_box_minutes: 30
 pending_work:
-  - "Owner decision: file docs/aor/DRAFT_ISSUE_L009_reachability_identity.md via /aget-file-issue"
-  - "Owner decision: push this session's commits on main"
   - "Owner decision: licence conflict, README says MIT and LICENSE is Apache 2.0"
 ---
 
@@ -104,8 +102,11 @@ protected files were not edited.
 - The hook command as stored exits 0 from the root, `docs` and `.aget/evolution`. The old one exits 2 from `docs`.
 - Not tested: the hook firing inside the live app.
 
+## Addendum: pushed, and the L009 issue filed
+
+- The owner approved the push. GitHub `main` went from `0057029` to `c2b2a9d` (10 commits).
+- The owner approved the filing. L009 is `gmelli/aget-aget#3413`, with the draft's framing corrected first.
+
 ## Pending Work
 
-- Owner decision: file the L009 issue through `/aget-file-issue` (`docs/aor/DRAFT_ISSUE_L009_reachability_identity.md`)
-- Owner decision: push `main`
 - Owner decision: settle the licence conflict (README says MIT, `LICENSE` is Apache 2.0)

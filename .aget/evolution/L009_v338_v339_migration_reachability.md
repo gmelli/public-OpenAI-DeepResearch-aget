@@ -57,9 +57,12 @@ repaired the gap after the fact, and each asked the next migration to do better.
   evidence and run the test, or have the search cover the receipts under `docs/` and `.aget/docs/`.
   Until then each release needs an attended follow-up like this one.
 - Framework propagation: this lesson names a framework script and the migration procedure, so it
-  qualifies for lesson-first filing through `/aget-file-issue`. **Deferred.** What: the filing.
-  Why: it posts outside this repository. Unblock condition and controller: the owner's approval.
-  Re-check: at the next migration close. Draft: `docs/aor/DRAFT_ISSUE_L009_reachability_identity.md`.
+  qualifies for lesson-first filing through `/aget-file-issue`. **Filed** on 2026-12-21 with the
+  owner's approval as `gmelli/aget-aget#3413`.
+- **Correction (2026-12-21, at filing)**: the reachability rule is this repository's own
+  (`AGENTS.md`, Migration Close). It was not found in framework core or the template. The framework
+  defect is that `study_topic.py` counts canonical and local matches together without labelling them.
+  Confirmed by a control at `0057029`: v3.39.0 returns 0 with no canonical copy in reach and 1 with it.
 
 ---
 
