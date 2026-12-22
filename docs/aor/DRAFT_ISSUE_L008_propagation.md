@@ -1,4 +1,10 @@
-# DRAFT - NOT FILED; must be filed via /aget-file-issue
+# DRAFT - NOT FILED; superseded 2026-12-21
+
+Reviewed in `DISPOSITION_CF-06-07-09.md`. The mechanism claims still hold; the claim that reachability cannot
+be measured is outdated. Recommended route: the shorter comment for `gmelli/aget-aget#3413` in
+`DRAFT_COMMENTS_2093_3413.md`, not a separate issue. The original draft is kept below.
+
+---
 
 **Title:** Allow explicit read scopes for migration reachability measurement
 
